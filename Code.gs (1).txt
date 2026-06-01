@@ -1,0 +1,359 @@
+﻿const ALLSVENSKAN_KEYWORDS = [
+  "allsvenskan", "fotbollsallsvenskan", "sm-guld", "lennart johanssons pokal", "svensk elitfotboll", "sef", "malmö ff", "mff", "di blåe", "aik", "gnaget", "djurgårdens if", "djurgården", "dif", "blåränderna", "hammarby if", "hammarby", "bajen", "ifk göteborg", "blåvitt", "if elfsborg", "elfsborg", "di gule", "bk häcken", "häcken", "ifk norrköping", "peking", "ik sirius", "sirius", "kalmar ff", "kff", "mjällby aif", "mjällby", "maif", "halmstads bk", "hbk", "ifk värnamo", "värnamo", "gais", "makrillarna", "if brommapojkarna", "bp", "västerås sk", "vsk", "degerfors if", "östers if", "helsingborgs if", "hif", "varbergs bois", "eleda stadion", "strawberry arena", "friends arena", "tele2 arena", "gamla ullevi", "borås arena", "bravida arena", "platinumcars arena", "nya parken", "studenternas ip", "guldfågeln arena", "strandvallen", "örjans vall", "finnvedsvallen", "grimsta ip", "hitachi energy arena", "stora valla", "visma arena", "olympia", "påskbergsvallen", "tvillingderbyt", "08-derby", "stockholmsderby", "västkustderby", "skånederby", "silly season", "allsvenska premiären", "allsvenska tabellen", "allsvenska podden", "upptaktsträffen", "nedflyttningsstrecket", "kvalplats", "discovery+", "max fotboll", "allsvensk", "allsvenska", "örebro sk", "ösk", "gefle if", "gif sundsvall", "giffarna", "trelleborgs ff", "tff", "örgryte is", "öis", "landskrona bois", "jönköpings södra", "j-södra", "falkenbergs ff", "syrianska fc", "assyriska ff", "ljungskile sk", "åtvidabergs ff", "åff", "dalkurd ff", "afc eskilstuna", "umeå fc", "västra frölunda if", "snoka", "rö-blått", "rödvästarna", "eleganterna", "järnkaminerna", "black army", "bajen fans", "änglarna", "guliganerna", "peking fanz", "kärnan", "supras malmö", "mff support", "patronerna", "guldstriden", "bottenstriden", "ångestmatch", "stora silver", "lilla silver", "allsvenskt brons", "allsvenskans stora pris", "månadens spelare", "månadens tränare", "allsvenska skytteligan", "assistligan", "svenska cupen", "våromgång", "höstomgång", "allsvenska övergångar", "allsvenska rykten", "sportbladet", "fotbolldirekt", "fotbollskanalen", "svenskafans", "radiosportens fotbollsextra", "tifo", "bortaklack", "hemmaklack", "publikrekord", "säsongskort", "årskort", "allsvensk domare", "domarbas", "råsunda", "söderstadion", "vångavallen", "kopparvallen", "tunavallen", "behrn arena", "eyravallen", "np3 arena", "idrottsparken", "nya ullevi", "falcon alkoholfri arena", "stadsparksvallen", "domnarvsvallen", "gavlevallen", "södertälje fotbollsarena", "kortsida", "51-procentsregeln", "föreningsdemokrati", "villkorstrappan", "var allsvenskan", "bortaresa", "svenska mästare fotboll", "regerande mästare", "europaplats", "superettan-kval", "allsvenskt kontrakt"
+];
+
+
+const TEAM_LOGOS = {
+  "MFF": "1h76KGi_n5emBKIekPsW_ZDtkrjsEpyn9", "Malmö FF": "1h76KGi_n5emBKIekPsW_ZDtkrjsEpyn9", "Malmö": "1h76KGi_n5emBKIekPsW_ZDtkrjsEpyn9",
+  "DIF": "1Pw961m_xD00SlPUZGU6YfdxKh-qLVIwV", "Djurgårdens IF": "1Pw961m_xD00SlPUZGU6YfdxKh-qLVIwV", "Djurgården": "1Pw961m_xD00SlPUZGU6YfdxKh-qLVIwV",
+  "HIF": "1-HfQUtZ3_r_AOPr4RTEHyYpF3JYbKGn7", "Hammarby IF": "1-HfQUtZ3_r_AOPr4RTEHyYpF3JYbKGn7", "Hammarby": "1-HfQUtZ3_r_AOPr4RTEHyYpF3JYbKGn7",
+  "IFE": "1qomfpGwDqrX6gaMrq_4stVnP55gFRbm6", "IF Elfsborg": "1qomfpGwDqrX6gaMrq_4stVnP55gFRbm6", "Elfsborg": "1qomfpGwDqrX6gaMrq_4stVnP55gFRbm6",
+  "BKH": "14K4TDpYhT6PUmGNl5HmHmeyJjn6dywlh", "BK Häcken": "14K4TDpYhT6PUmGNl5HmHmeyJjn6dywlh", "Häcken": "14K4TDpYhT6PUmGNl5HmHmeyJjn6dywlh", "Hacken": "14K4TDpYhT6PUmGNl5HmHmeyJjn6dywlh", 
+  "AIK": "1-tvhCVfrVR_0lOaqwNiwggnWLOwCpCku",
+  "HBK": "1P3oia0srEQYQZXsu9QyoGKilVMxVFgm0", "Halmstads BK": "1P3oia0srEQYQZXsu9QyoGKilVMxVFgm0", "Halmstad": "1P3oia0srEQYQZXsu9QyoGKilVMxVFgm0",
+  "MAIF": "14FI5tJHum04Pff3vQqKTsyzYsrSeKHaY", "Mjällby AIF": "14FI5tJHum04Pff3vQqKTsyzYsrSeKHaY", "Mjällby": "14FI5tJHum04Pff3vQqKTsyzYsrSeKHaY",
+  "IFK": "1njIgSycJIvZDrhFlmYtH8vk6-tYKIySS", "IFK Göteborg": "1njIgSycJIvZDrhFlmYtH8vk6-tYKIySS", "Göteborg": "1njIgSycJIvZDrhFlmYtH8vk6-tYKIySS",
+  "IKS": "1xoyq1J7VFRGtk2LH0GEo33sxzs_cL8Jb", "IK Sirius": "1xoyq1J7VFRGtk2LH0GEo33sxzs_cL8Jb", "Sirius": "1xoyq1J7VFRGtk2LH0GEo33sxzs_cL8Jb",
+  "KFF": "1qnbASzpASQr1brbzWRju8I-EObpAHJF8", "Kalmar FF": "1qnbASzpASQr1brbzWRju8I-EObpAHJF8", "Kalmar": "1qnbASzpASQr1brbzWRju8I-EObpAHJF8",
+  "BP": "1soPO_hp5cG9s-SI2udrBCJkx0FqmoDgO", "IF Brommapojkarna": "1soPO_hp5cG9s-SI2udrBCJkx0FqmoDgO", "Brommapojkarna": "1soPO_hp5cG9s-SI2udrBCJkx0FqmoDgO",
+  "GAIS": "1oWH44ypLqYcph-1bgMm4zud_Mi-Dgxux",
+  "Örgryte IS Fotboll": "1JJ6BHExi7efbjV1Cco-g6aH624UQfz2T",
+  "Örgryte": "1JJ6BHExi7efbjV1Cco-g6aH624UQfz2T",
+  "ÖIS": "1JJ6BHExi7efbjV1Cco-g6aH624UQfz2T",
+  "Degerfors IF": "1G8nORGHERaPCMTglwmUTm7iwCdmbMfNO",
+  "Degerfors": "1G8nORGHERaPCMTglwmUTm7iwCdmbMfNO"
+};
+
+
+function findLogosForText(text) {
+  if (!text) return [];
+  const counts = {};
+  let normalizedText = " " + text.toLowerCase().replace(/[.,!?:;'"()\-]/g, " ") + " ";
+  const teamKeys = Object.keys(TEAM_LOGOS).sort((a, b) => b.length - a.length);
+  
+  for (let team of teamKeys) {
+    let teamLower = " " + team.toLowerCase() + " ";
+    let matchCount = 0;
+    let pos = normalizedText.indexOf(teamLower);
+    while (pos !== -1) {
+      matchCount++;
+      normalizedText = normalizedText.substring(0, pos) + " " + normalizedText.substring(pos + teamLower.length - 1);
+      pos = normalizedText.indexOf(teamLower);
+    }
+    if (matchCount > 0) {
+      const driveId = TEAM_LOGOS[team];
+      counts[driveId] = (counts[driveId] || 0) + matchCount;
+    }
+  }
+  const sortedIds = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  return sortedIds.map(id => `https://drive.google.com/thumbnail?id=${id}&sz=w200`);
+}
+
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+      .setTitle('Allsvenskan Dashboard')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+
+function getDashboardData() {
+  return {
+    news: fetchNews(),
+    table: fetchTable(),
+    matches: fetchUpcomingMatches(),
+    arenas: getArenaImages(),
+    headerLogo: getHeaderLogo(),
+    shorts: fetchShorts()
+  };
+}
+
+
+function getHeaderLogo() {
+  const folderId = "1xp7-auu79uTKeFCKYmIXC4EcGampQwDY";
+  try {
+    const folder = DriveApp.getFolderById(folderId);
+    const files = folder.getFiles();
+    if (files.hasNext()) {
+      const file = files.next();
+      const blob = file.getBlob();
+      return `data:${blob.getContentType()};base64,${Utilities.base64Encode(blob.getBytes())}`;
+    }
+  } catch(e) { Logger.log("Kunde inte hämta logotypen: " + e); }
+  return null;
+}
+
+
+function getArenaImages() {
+  const folderId = "1NvSMiPym-gvbPCgeZNSmCexTPpzLKG0L"; 
+  let imageUrls = [];
+  try {
+    const folder = DriveApp.getFolderById(folderId);
+    const files = folder.getFiles();
+    while (files.hasNext()) {
+      let file = files.next();
+      if (file.getMimeType().indexOf("image/") !== -1) {
+        imageUrls.push(`https://drive.google.com/thumbnail?id=${file.getId()}&sz=w1920`);
+      }
+    }
+    return imageUrls;
+  } catch (e) { return []; }
+}
+
+
+// Funktion: Hämtar kommande matcher från ett spelschema i Google Kalkylark-format på Google Drive
+// Dokumentation: Läser spelschemat från filen "Allsvenskan_Spelschema_2026". 
+// Korrigerat anrop till SpreadsheetApp.openById(file.getId()) för att följa GAS-standard och aktivera rätt OAuth-scope.
+// Skriptet hoppar över de 5 första raderna, tolkar svensk datumtext till giltiga datumobjekt,
+// sorterar matcherna kronologiskt och returnerar de 5 närmaste matcherna till frontend.
+function fetchUpcomingMatches() {
+  const fileName = "Allsvenskan_Spelschema_2026";
+  const files = DriveApp.getFilesByName(fileName);
+  
+  if (!files.hasNext()) {
+    Logger.log("Hittade inte filen: " + fileName + " på Google Drive.");
+    return [];
+  }
+  
+  try {
+    const file = files.next();
+    // Ändring: Öppnar kalkylarket med korrekt metod via filens ID
+    const spreadsheet = SpreadsheetApp.openById(file.getId());
+    const sheet = spreadsheet.getSheets()[0];
+    const values = sheet.getDataRange().getValues();
+    
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    
+    let rawMatches = [];
+    
+    // Indexmappning för svenska månadsförkortningar vid datumkonvertering
+    const swedishMonths = {
+      "jan": 0, "feb": 1, "mar": 2, "apr": 3, "maj": 4, "jun": 5,
+      "jul": 6, "aug": 7, "sep": 8, "okt": 9, "nov": 10, "dec": 11
+    };
+
+
+    // Index 5 motsvarar rad 6 i dokumentet där den faktiska matchdatan påbörjas
+    for (let i = 5; i < values.length; i++) {
+      const row = values[i];
+      
+      const dateCell = String(row[1]).trim(); // Kolumn B: Datum & Tid
+      const homeTeam = String(row[2]).trim(); // Kolumn C: Hemmalag
+      const awayTeam = String(row[3]).trim(); // Kolumn D: Bortalag
+      
+      if (!dateCell || !homeTeam || !awayTeam || dateCell === "Datum & Tid") continue;
+      
+      const dateMatch = dateCell.match(/(\d+)\s+([a-zåäö]+)\.?\s+(\d{4})/i);
+      if (!dateMatch) continue;
+      
+      const day = parseInt(dateMatch[1], 10);
+      const monthStr = dateMatch[2].toLowerCase().substring(0, 3);
+      const year = parseInt(dateMatch[3], 10);
+      
+      if (!(monthStr in swedishMonths)) continue;
+      const month = swedishMonths[monthStr];
+      
+      let hours = 0;
+      let minutes = 0;
+      
+      const timeMatch = dateCell.match(/(\d{2}):(\d{2})/);
+      if (timeMatch) {
+        hours = parseInt(timeMatch[1], 10);
+        minutes = parseInt(timeMatch[2], 10);
+      }
+      
+      const matchDate = new Date(year, month, day, hours, minutes);
+      
+      if (matchDate >= todayStart) {
+        rawMatches.push({
+          homeTeam: homeTeam,
+          awayTeam: awayTeam,
+          dateObj: matchDate,
+          timeRaw: timeMatch ? `${timeMatch[1]}:${timeMatch[2]}` : "TBA"
+        });
+      }
+    }
+    
+    rawMatches.sort((a, b) => a.dateObj - b.dateObj);
+    
+    const nextFive = rawMatches.slice(0, 5);
+    let formattedMatches = [];
+    
+    nextFive.forEach(item => {
+      let homeLogos = findLogosForText(item.homeTeam);
+      let awayLogos = findLogosForText(item.awayTeam);
+      
+      const dateStr = Utilities.formatDate(item.dateObj, "Europe/Stockholm", "yyyy-MM-dd");
+      
+      formattedMatches.push({
+        homeTeam: item.homeTeam,
+        awayTeam: item.awayTeam,
+        homeLogo: homeLogos.length > 0 ? homeLogos[0] : null,
+        awayLogo: awayLogos.length > 0 ? awayLogos[0] : null,
+        date: dateStr,
+        time: item.timeRaw
+      });
+    });
+    
+    return formattedMatches;
+    
+  } catch (e) {
+    Logger.log("Fel vid läsning av Excel-spelschema: " + e);
+  }
+  return [];
+}
+function fetchShorts() {
+  const channels = [
+    { name: "90MinSvenskan", id: "UChE1yal3TmW3Id3w5lqeDcA" },
+    { name: "Fotbollsmorgon", id: "UCxU-vyVFUaOdPW1ATQ2vXEA" },
+    { name: "Expressen Sport", id: "UC_cMEZpPZguKdo-xxdubi6w" }
+  ];
+  let shortsCandidates = [];
+  
+  channels.forEach(channel => {
+    try {
+      const response = UrlFetchApp.fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel.id}`, {muteHttpExceptions: true});
+      if (response.getResponseCode() !== 200) return;
+      
+      const xmlText = response.getContentText();
+      const entryRegex = /<entry>([\s\S]*?)<\/entry>/gi;
+      let match;
+      
+      while ((match = entryRegex.exec(xmlText)) !== null) {
+        const entryText = match[1];
+        const extractTag = (tag) => {
+          const regex = new RegExp(`<${tag}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/${tag}>`, 'i');
+          const m = entryText.match(regex);
+          return m ? m[1].trim() : '';
+        };
+        
+        const title = extractTag('title');
+        let videoId = '';
+        const idMatch = entryText.match(/<id>yt:video:([^<]+)<\/id>/i);
+        if (idMatch) { videoId = idMatch[1]; } else { videoId = extractTag('yt:videoId'); }
+        
+        const desc = extractTag('media:description') || '';
+        const combinedText = (title + " " + desc).toLowerCase();
+        
+        const isRelated = ALLSVENSKAN_KEYWORDS.some(keyword => {
+           const regex = new RegExp(`\\b${keyword}\\b`, 'i');
+           return regex.test(combinedText);
+        });
+        
+        if (isRelated && videoId) {
+          shortsCandidates.push({
+            title: title, videoId: videoId, channel: channel.name, date: new Date(extractTag('published')).getTime()
+          });
+        }
+      }
+    } catch(e) {}
+  });
+  
+  shortsCandidates.sort((a, b) => b.date - a.date);
+  shortsCandidates = shortsCandidates.slice(0, 20);
+  
+  let validShorts = [];
+  if (shortsCandidates.length > 0) {
+    const requests = shortsCandidates.map(s => ({ url: `https://www.youtube.com/shorts/${s.videoId}`, muteHttpExceptions: true, followRedirects: false }));
+    try {
+      const responses = UrlFetchApp.fetchAll(requests);
+      responses.forEach((res, index) => {
+        const headers = res.getHeaders();
+        const loc = headers['Location'] || headers['location'] || '';
+        if (res.getResponseCode() === 200 || !loc.includes('/watch')) {
+          validShorts.push(shortsCandidates[index]);
+        }
+      });
+    } catch(e) { validShorts = shortsCandidates; }
+  }
+  return validShorts.slice(0, 9);
+}
+
+
+function fetchNews() {
+  const feeds = [
+    { name: "Expressen", url: 'https://feeds.expressen.se/sport/fotboll/allsvenskan/' },
+    { name: "SVT Sport", url: 'https://www.svt.se/sport/fotboll/rss.xml' },
+    // Nyhetskälla: Aftonbladet Sportbladet Fotboll
+    { name: "Aftonbladet", url: 'https://rss.aftonbladet.se/rss2/small/pages/sections/sportbladet/fotboll/' }
+  ];
+  let articles = [];
+  const options = { muteHttpExceptions: true, headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" } };
+  
+  feeds.forEach(feed => {
+    try {
+      const response = UrlFetchApp.fetch(feed.url, options);
+      if (response.getResponseCode() !== 200) return;
+      
+      const xmlText = response.getContentText();
+      const itemRegex = /<(?:item|entry)>([\s\S]*?)<\/(?:item|entry)>/gi;
+      let match;
+      let count = 0;
+      
+      while ((match = itemRegex.exec(xmlText)) !== null && count < 60) {
+        const itemText = match[1];
+        const extractTag = (tag) => {
+          const regex = new RegExp(`<${tag}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/${tag}>`, 'i');
+          const m = itemText.match(regex);
+          return m ? m[1].trim() : '';
+        };
+        
+        let title = extractTag('title').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#8211;/g, '-').replace(/&#8217;/g, "'");
+        let link = extractTag('link');
+        if (!link) {
+          const linkAttr = itemText.match(/<link[^>]+href=["']([^"']+)["']/i);
+          if (linkAttr) link = linkAttr[1];
+        }
+        
+        let desc = extractTag('description') || extractTag('summary') || extractTag('content');
+        let pubDateStr = extractTag('pubDate') || extractTag('published') || extractTag('updated');
+        
+        let cleanDesc = desc.replace(/(<([^>]+)>)/gi, "").trim();
+        cleanDesc = cleanDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#8211;/g, '-').replace(/&#8217;/g, "'").replace(/&nbsp;/g, ' ');
+        if (cleanDesc.length > 120) cleanDesc = cleanDesc.substring(0, 120) + '...';
+        
+        const combinedText = (title + " " + cleanDesc).toLowerCase();
+        const isRelated = ALLSVENSKAN_KEYWORDS.some(keyword => {
+           const regex = new RegExp(`\\b${keyword}\\b`, 'i');
+           return regex.test(combinedText);
+        });
+        
+        if (title && link && isRelated) {
+          let matchedLogos = findLogosForText(title + " " + cleanDesc);
+          articles.push({ title: title, link: link, summary: cleanDesc, source: feed.name, logoUrls: matchedLogos, date: pubDateStr ? new Date(pubDateStr).getTime() : new Date().getTime() });
+          count++;
+        }
+      }
+    } catch(e) {}
+  });
+  
+  articles.sort((a, b) => b.date - a.date);
+  return articles;
+}
+
+
+function fetchTable() {
+  const cache = CacheService.getScriptCache();
+  const cachedTable = cache.get("allsvenskan_table_v11");
+  if (cachedTable != null) return JSON.parse(cachedTable);
+  
+  const currentYear = new Date().getFullYear();
+  const apiUrl = `https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4347&s=${currentYear}`;
+  
+  try {
+    const response = UrlFetchApp.fetch(apiUrl);
+    const json = JSON.parse(response.getContentText());
+    if (json && json.table) {
+      let formattedTable = [];
+      json.table.forEach((row, index) => {
+        let matchedLogos = findLogosForText(row.strTeam);
+        formattedTable.push({ pos: index + 1, team: row.strTeam, played: row.intPlayed, gd: row.intGoalDifference, points: row.intPoints, logoUrl: matchedLogos.length > 0 ? matchedLogos[0] : null });
+      });
+      cache.put("allsvenskan_table_v11", JSON.stringify(formattedTable), 3600);
+      return formattedTable;
+    }
+  } catch(e) {}
+  return [];
+}

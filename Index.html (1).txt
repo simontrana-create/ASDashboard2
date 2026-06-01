@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --primary: #38bdf8;
+        --breaking: #ef4444;
+        --glass-bg: rgba(15, 23, 42, 0.65);
+        --glass-border: rgba(255, 255, 255, 0.1);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Inter', sans-serif; color: var(--text-main); padding: 2rem; min-height: 100vh; }
+      
+      .bg-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; background-color: #0f172a; overflow: hidden; }
+      .bg-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.5) 100%); }
+     .bg-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out; transform: scale(1.1) translateX(-2%); }
+      .bg-image.active { opacity: 1; animation: panImage 30s linear forwards; }
+      
+      /* Dokumentation: Animationstiden har ökats till 30s så att rörelsen aldrig stannar innan bilden är osynlig */
+      .bg-image.exiting { opacity: 0; animation: panImage 30s linear forwards; }
+      
+      @keyframes panImage { 100% { transform: scale(1.1) translateX(2%); } }
+
+
+      header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; }
+      .header-logo { height: 60px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+      header h1 { font-family: 'Stag Sans', sans-serif; font-size: 2.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.05em; color: #ffffff; text-shadow: 0 4px 6px rgba(0,0,0,0.5); margin: 0; }
+
+
+      .dashboard-container { display: grid; grid-template-columns: 1fr 1fr 350px; gap: 2rem; max-width: 1800px; margin: 0 auto; }
+      
+      .section-title { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.25rem; color: #ffffff; padding-bottom: 0.5rem; border-bottom: 1px solid var(--glass-border); }
+      .breaking-title { color: var(--breaking); border-bottom-color: rgba(239, 68, 68, 0.3); }
+
+
+      /* NYHETER & BREAKING */
+      .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .breaking-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+      
+      .news-card { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 12px; padding: 1.25rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); cursor: pointer; transition: transform 0.3s ease, opacity 0.5s ease-in-out; border: 1px solid var(--glass-border); position: relative; opacity: 1; display: flex; flex-direction: column; }
+      .news-card.fade-out { opacity: 0; transform: translateY(10px); }
+      .news-card:hover { transform: translateY(-4px); background: rgba(30, 41, 59, 0.8); }
+      
+      .breaking-card { border-color: rgba(239, 68, 68, 0.5); background: linear-gradient(180deg, rgba(239,68,68,0.05) 0%, var(--glass-bg) 100%); }
+      .breaking-badge { position: absolute; top: -10px; left: 1.25rem; background: var(--breaking); color: white; font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; z-index: 10; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5); }
+      
+      .news-logos-container { position: absolute; top: 1rem; right: 1rem; display: flex; align-items: center; }
+      .news-team-logo { width: 30px; height: 30px; object-fit: contain; background-color: rgba(255, 255, 255, 0.9); border: 2px solid #1e293b; border-radius: 50%; margin-left: -10px; position: relative; }
+      
+      .news-meta { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+      .news-source { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); font-weight: 800; }
+      .news-time { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+      
+      .news-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.4; padding-right: 35px; color: #ffffff; }
+      .news-summary { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; flex-grow: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+
+
+      /* SHORTS */
+      .shorts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .short-card { width: 100%; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(0,0,0,0.3); transition: transform 0.2s ease; }
+      .short-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+      .short-card iframe { width: 100%; height: 100%; border: none; }
+
+
+      /* TABELL & MATCHER */
+      .table-column { display: flex; flex-direction: column; }
+      .table-section { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 16px; padding: 1.5rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); height: fit-content; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 0.75rem 0.5rem; text-align: left; font-size: 0.9rem; border-bottom: 1px solid var(--glass-border); vertical-align: middle; }
+      th { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; }
+      tr:last-child td { border-bottom: none; }
+      .team-cell { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+      .table-team-logo { width: 22px; height: 22px; object-fit: contain; }
+      .pos { font-weight: 800; color: var(--primary); width: 25px; }
+      .pts { font-weight: 800; text-align: right; color: #ffffff; font-size: 1rem; }
+      .center { text-align: center; color: var(--text-muted); }
+      .loading { text-align: center; padding: 4rem; color: var(--primary); font-size: 1.2rem; font-weight: 600; }
+
+
+      .match-card { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 12px; padding: 1rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s ease; }
+      .match-card:hover { transform: translateY(-3px); background: rgba(30, 41, 59, 0.8); }
+      .match-teams { display: flex; align-items: center; justify-content: space-between; }
+      .match-team { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; flex: 1; }
+      .match-team.home { justify-content: flex-start; }
+      .match-team.away { justify-content: flex-end; text-align: right; }
+      .team-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
+      .match-team-logo { width: 22px; height: 22px; object-fit: contain; background: rgba(255,255,255,0.9); border-radius: 50%; padding: 2px; }
+      .match-vs { font-size: 0.7rem; color: var(--text-muted); font-weight: 800; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 4px; }
+      .match-meta { text-align: center; font-size: 0.75rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 0.5rem; }
+
+
+      @media (max-width: 1400px) { .dashboard-container { grid-template-columns: 1fr 1fr; } .table-column { grid-column: span 2; } }
+    </style>
+  </head>
+  <body>
+    <div class="bg-container" id="bg-container"></div>
+    <div class="bg-overlay"></div>
+
+
+    <div style="max-width: 1800px; margin: 0 auto; position: relative; z-index: 10;">
+      <header>
+        <img id="dynamic-header-logo" alt="Allsvenskan Logo" class="header-logo" style="display: none;">
+        <h1>Allsvenskan</h1>
+      </header>
+
+
+      <div id="loading" class="loading">Laddar in ...</div>
+
+
+      <div class="dashboard-container" id="dashboard" style="display: none;">
+        
+        <div class="news-section">
+          
+          <div id="breaking-section" style="display: none;">
+            <h2 class="section-title breaking-title">Breaking news</h2>
+            <div class="breaking-grid" id="breaking-container"></div>
+          </div>
+
+
+          <h2 class="section-title">Senaste Nytt</h2>
+          <div class="news-grid" id="news-container"></div>
+        </div>
+
+
+        <div class="shorts-section">
+          <h2 class="section-title">Senaste Shorts</h2>
+          <div class="shorts-grid" id="shorts-container"></div>
+        </div>
+
+
+        <div class="table-column">
+          <h2 class="section-title">Tabell</h2>
+          <div class="table-section">
+            <table>
+              <thead>
+                <tr>
+                  <th class="pos">#</th>
+                  <th>Lag</th>
+                  <th class="center">M</th>
+                  <th class="center">+/-</th>
+                  <th class="pts">P</th>
+                </tr>
+              </thead>
+              <tbody id="table-container"></tbody>
+            </table>
+          </div>
+          
+          <div id="matches-section" style="display: none; margin-top: 2.5rem;">
+            <h2 class="section-title">Kommande Matcher</h2>
+            <div id="matches-container"></div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+
+    <script>
+      let currentBgIndex = 0;
+      let regularArticles = [];
+      let breakingArticles = [];
+      let currentArticleIndex = 0;
+      const CAROUSEL_SIZE = 9;
+
+
+      const breakingKeywords = /slutar|byter lag|byter klubb|sparkas|får sparken|lämnar|klar för|skriver på|värvar|förlänger|ny tränare/i;
+
+
+      window.onload = function() {
+        google.script.run
+          .withSuccessHandler(renderDashboard)
+          .getDashboardData();
+      };
+
+
+      function timeAgo(timestamp) {
+        if (!timestamp) return "";
+        const diffMs = new Date() - new Date(timestamp);
+        const diffMins = Math.floor(diffMs / 60000);
+        if (diffMins < 60) return diffMins + " min";
+        const diffHrs = Math.floor(diffMins / 60);
+        if (diffHrs < 24) return diffHrs + " h";
+        return Math.floor(diffHrs / 24) + " d";
+      }
+
+
+      function renderDashboard(data) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'grid';
+        
+        if (data.headerLogo) {
+          const logoEl = document.getElementById('dynamic-header-logo');
+          logoEl.src = data.headerLogo;
+          logoEl.style.display = 'block';
+        }
+
+
+        if (data.arenas && data.arenas.length > 0) {
+          initBackgrounds(data.arenas);
+        }
+        
+        const allData = data.news || [];
+        allData.forEach(article => {
+          const textToCheck = (article.title + " " + article.summary).toLowerCase();
+          if (textToCheck.match(breakingKeywords)) {
+            breakingArticles.push(article);
+          } else {
+            regularArticles.push(article);
+          }
+        });
+
+
+        if (breakingArticles.length > 0) {
+          renderBreakingNews();
+        }
+
+
+        renderNews();
+        
+        if (data.shorts && data.shorts.length > 0) {
+          renderShorts(data.shorts);
+        }
+        
+        renderTable(data.table);
+        renderMatches(data.matches);
+
+
+        if (regularArticles.length > CAROUSEL_SIZE) {
+          setInterval(rotateNews, 20000); 
+        }
+      }
+
+
+      function initBackgrounds(arenaUrls) {
+        const container = document.getElementById('bg-container');
+        arenaUrls.forEach((url, index) => {
+          const div = document.createElement('div');
+          div.className = 'bg-image';
+          div.style.backgroundImage = `url('${url}')`;
+          if (index === 0) div.classList.add('active');
+          container.appendChild(div);
+        });
+        if (arenaUrls.length > 1) setInterval(changeBackground, 12000);
+      }
+
+
+    // Funktion: Byter bakgrundsbild var 12:e sekund
+      // Dokumentation: Timeouten har ökats till 2500ms för att ge en extra marginal efter den 2 sekunder långa CSS-uttoningen, 
+      // vilket garanterar att klassen tas bort (och bilden nollställs) först när den är helt osynlig.
+      function changeBackground() {
+        const images = document.querySelectorAll('.bg-image');
+        if (images.length === 0) return;
+        
+        const prevImage = images[currentBgIndex];
+        prevImage.classList.remove('active');
+        prevImage.classList.add('exiting');
+        
+        currentBgIndex = (currentBgIndex + 1) % images.length;
+        
+        const nextImage = images[currentBgIndex];
+        nextImage.classList.add('active');
+        nextImage.classList.remove('exiting');
+        
+        setTimeout(() => {
+          prevImage.classList.remove('exiting');
+        }, 2500);
+      }
+
+
+      function renderBreakingNews() {
+        const section = document.getElementById('breaking-section');
+        const container = document.getElementById('breaking-container');
+        section.style.display = 'block';
+        container.innerHTML = '';
+
+
+        for (let i = 0; i < Math.min(breakingArticles.length, 3); i++) {
+          let article = breakingArticles[i];
+          const card = createCardHTML(article, true);
+          container.appendChild(card);
+        }
+      }
+
+
+      function renderNews() {
+        const container = document.getElementById('news-container');
+        container.innerHTML = '';
+        if (regularArticles.length === 0) return;
+
+
+        for (let i = 0; i < CAROUSEL_SIZE; i++) {
+          let targetIndex = (currentArticleIndex + i) % regularArticles.length;
+          let article = regularArticles[targetIndex];
+          if (!article) continue;
+          
+          const card = createCardHTML(article, false);
+          container.appendChild(card);
+        }
+      }
+
+
+      function createCardHTML(article, isBreaking) {
+        const card = document.createElement('div');
+        card.className = isBreaking ? 'news-card breaking-card' : 'news-card';
+        card.onclick = () => window.open(article.link, '_blank');
+        
+        let logosHtml = '';
+        if (article.logoUrls && article.logoUrls.length > 0) {
+          logosHtml = '<div class="news-logos-container">';
+          article.logoUrls.forEach(url => {
+            logosHtml += `<img src="${url}" class="news-team-logo" alt="logo" loading="lazy">`;
+          });
+          logosHtml += '</div>';
+        }
+
+
+        let breakingBadge = isBreaking ? '<div class="breaking-badge">Breaking</div>' : '';
+        let timeString = timeAgo(article.date);
+        
+        card.innerHTML = `
+          ${breakingBadge}
+          ${logosHtml}
+          <div class="news-meta">
+            <span class="news-source">${article.source}</span>
+            <span style="color: var(--text-muted); font-size: 0.7rem;">•</span>
+            <span class="news-time">${timeString}</span>
+          </div>
+          <div class="news-title">${article.title}</div>
+          <div class="news-summary">${article.summary}</div>
+        `;
+        return card;
+      }
+
+
+      function rotateNews() {
+        const container = document.getElementById('news-container');
+        const cards = container.querySelectorAll('.news-card');
+        cards.forEach(card => card.classList.add('fade-out'));
+        
+        setTimeout(() => {
+          currentArticleIndex = (currentArticleIndex + 3) % regularArticles.length;
+          renderNews();
+          container.querySelectorAll('.news-card').forEach(card => {
+            card.classList.add('fade-out');
+            setTimeout(() => card.classList.remove('fade-out'), 50);
+          });
+        }, 500);
+      }
+
+
+      function renderShorts(shorts) {
+        const container = document.getElementById('shorts-container');
+        container.innerHTML = '';
+        
+        shorts.forEach(short => {
+          const card = document.createElement('div');
+          card.className = 'short-card';
+          card.innerHTML = `<iframe src="https://www.youtube.com/embed/${short.videoId}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          container.appendChild(card);
+        });
+      }
+
+
+      function renderTable(teams) {
+        const container = document.getElementById('table-container');
+        container.innerHTML = '';
+        
+        teams.forEach(team => {
+          const row = document.createElement('tr');
+          const logoHtml = team.logoUrl 
+            ? `<img src="${team.logoUrl}" class="table-team-logo" alt="logo" loading="lazy">` 
+            : `<div style="width: 22px; height: 22px;"></div>`;
+            
+          row.innerHTML = `
+            <td class="pos">${team.pos}</td>
+            <td><div class="team-cell">${logoHtml}<span>${team.team}</span></div></td>
+            <td class="center">${team.played}</td>
+            <td class="center">${team.gd > 0 ? '+' + team.gd : team.gd}</td>
+            <td class="pts">${team.points}</td>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+
+      function renderMatches(matches) {
+        if (!matches || matches.length === 0) return;
+        
+        const section = document.getElementById('matches-section');
+        const container = document.getElementById('matches-container');
+        container.innerHTML = '';
+        
+        matches.forEach(match => {
+          const card = document.createElement('div');
+          card.className = 'match-card';
+          
+          const homeLogo = match.homeLogo ? `<img src="${match.homeLogo}" class="match-team-logo" alt="logo" loading="lazy">` : `<div style="width:24px;height:24px;"></div>`;
+          const awayLogo = match.awayLogo ? `<img src="${match.awayLogo}" class="match-team-logo" alt="logo" loading="lazy">` : `<div style="width:24px;height:24px;"></div>`;
+          
+          card.innerHTML = `
+            <div class="match-teams">
+              <div class="match-team home">${homeLogo} <span class="team-name">${match.homeTeam}</span></div>
+              <div class="match-vs">VS</div>
+              <div class="match-team away"><span class="team-name">${match.awayTeam}</span> ${awayLogo}</div>
+            </div>
+            <div class="match-meta">${match.date} ${match.time ? '• ' + match.time : ''}</div>
+          `;
+          container.appendChild(card);
+        });
+        
+        section.style.display = 'block';
+      }
+    </script>
+  </body>
+</html>
